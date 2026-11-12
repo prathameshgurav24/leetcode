@@ -1,0 +1,377 @@
+================================================================================
+          JAVA STREAM API – PRACTICE PROBLEMS WITH EXPECTED RETURN TYPES
+================================================================================
+
+--------------------------------------------------------------------------------
+SUMMARY OF OPERATIONS & TYPES
+--------------------------------------------------------------------------------
+Stream Operation                        Type            Typical Return Type
+--------------------------------------------------------------------------------
+filter()                                Intermediate    Stream<StaffMember>
+map()                                   Intermediate    Stream<String> (if mapping to String)
+flatMap()                               Intermediate    Stream<String> (if flattening skills)
+sorted()                                Intermediate    Stream<StaffMember>
+distinct()                              Intermediate    Stream<String> (if applied to String stream)
+limit()                                 Intermediate    Stream<StaffMember>
+count()                                 Terminal        long
+min() / max()                           Terminal        Optional<T>
+reduce()                                Terminal        Depends on accumulator/overload
+collect()                               Terminal        Depends on Collector
+findFirst() / findAny()                 Terminal        Optional<T>
+anyMatch() / allMatch() / noneMatch()   Terminal        boolean
+toArray()                               Terminal        Object[] or typed array
+
+Example Pipeline Flow:
+List<String> names = staffMembers.stream() // 1. stream()   -> Stream<StaffMember>
+        .filter(s -> s.isActive())          // 2. filter()   -> Stream<StaffMember>
+        .map(StaffMember::getName)          // 3. map()      -> Stream<String>
+        .collect(Collectors.toList());      // 4. collect()  -> List<String>
+
+
+================================================================================
+PRACTICE PROBLEMS
+================================================================================
+
+1. filter() – Filtering Data
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Find all active staff members                                            List<StaffMember>
+2   Find staff earning more than 70,000                                      List<StaffMember>
+3   Find IT department employees                                             List<StaffMember>
+4   Find employees older than 30                                             List<StaffMember>
+5   Find employees with more than 5 years' experience                        List<StaffMember>
+6   Find permanent employees earning above 80,000                            List<StaffMember>
+7   Find inactive employees                                                  List<StaffMember>
+8   Find employees who know Java                                             List<StaffMember>
+9   Find employees who know Java and SQL                                     List<StaffMember>
+10  Find employees with rating above 4.5                                     List<StaffMember>
+11  Find employees who joined before 2020                                    List<StaffMember>
+12  Find female employees in IT                                              List<StaffMember>
+13  Find employees with at least 4 skills                                    List<StaffMember>
+14  Find Irish employees earning above 75,000                                List<StaffMember>
+15  Find active employees with 5+ years' experience and salary above 80,000  List<StaffMember>
+
+
+2. map() – Transforming Data
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Get all employee names                                                   List<String>
+2   Get all employee salaries                                                List<Double>
+3   Convert names to uppercase                                               List<String>
+4   Get employee names with departments                                      List<String>
+5   Get employee IDs                                                         List<Integer>
+6   Get salaries increased by 10%                                            List<Double>
+7   Extract joining dates                                                    List<LocalDate>
+8   Get employee names with experience                                       List<String>
+9   Get first three characters of names                                      List<String>
+10  Get performance ratings                                                  List<Double>
+
+
+3. flatMap() – Flattening Collections
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Get all skills                                                           List<String>
+2   Get all unique skills                                                    Set<String>
+3   Count total skills                                                       long
+4   Get all Java-skilled employees                                           List<StaffMember>
+5   Get employees knowing Java and Spring Boot                               List<StaffMember>
+6   Find the most popular skill                                              Optional<Map.Entry<String, Long>>
+7   Find the least popular skill                                             Optional<Map.Entry<String, Long>>
+8   Get unique IT employee skills                                            Set<String>
+9   Find common IT and Finance skills                                        Set<String>
+10  Get all skills of active employees                                       List<String>
+11  Find skills shared by more than 5 employees                              List<String>
+12  Sort unique skills alphabetically                                        List<String>
+13  Find top 3 popular skills                                                List<Map.Entry<String, Long>>
+14  Count unique skills per department                                       Map<String, Long>
+15  Find department with the most unique skills                              Optional<Map.Entry<String, Long>>
+
+
+4. sorted() – Sorting Data
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Sort employees by salary ascending                                       List<StaffMember>
+2   Sort employees by salary descending                                      List<StaffMember>
+3   Sort employees by name                                                   List<StaffMember>
+4   Sort employees by age                                                    List<StaffMember>
+5   Sort employees by experience descending                                  List<StaffMember>
+6   Sort employees by rating                                                 List<StaffMember>
+7   Sort by department and salary                                            List<StaffMember>
+8   Sort by country, department and salary                                   List<StaffMember>
+9   Sort by joining date                                                     List<StaffMember>
+10  Sort by salary descending and age ascending                              List<StaffMember>
+
+
+5. distinct() – Removing Duplicates
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Get distinct departments                                                 List<String>
+2   Get distinct cities                                                      List<String>
+3   Get distinct countries                                                   List<String>
+4   Get distinct designations                                                List<String>
+5   Get unique skills using flatMap                                          Set<String>
+6   Get distinct salaries                                                    List<Double>
+7   Get distinct employment types                                            List<String>
+8   Get distinct joining years                                               List<Integer>
+9   Get unique department-designation combinations                           Set<String>
+10  Get unique employee ages                                                 Set<Integer>
+
+
+6. limit() and skip() – Pagination
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Top 5 highest-paid employees                                             List<StaffMember>
+2   Top 3 youngest employees                                                 List<StaffMember>
+3   First 5 employees                                                        List<StaffMember>
+4   Skip first 5 employees                                                   List<StaffMember>
+5   Employees ranked 6th–10th by salary                                      List<StaffMember>
+6   Top 3 performers                                                         List<StaffMember>
+7   Second page with 5 records                                               List<StaffMember>
+8   Top 5 popular skills                                                     List<Map.Entry<String, Long>>
+9   Three lowest-paid employees                                              List<StaffMember>
+10  Top 5 experienced employees                                              List<StaffMember>
+
+
+7. count() – Counting Records
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Count all employees                                                      long
+2   Count active employees                                                   long
+3   Count inactive employees                                                 long
+4   Count IT employees                                                       long
+5   Count employees earning above 80,000                                     long
+6   Count employees from Ireland                                             long
+7   Count Java-skilled employees                                             long
+8   Count employees with more than 5 skills                                  long
+9   Count permanent employees                                                long
+10  Count employees with rating above 4.5                                    long
+
+
+8. min() and max() – Finding Extremes
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Highest-paid employee                                                    Optional<StaffMember>
+2   Lowest-paid employee                                                     Optional<StaffMember>
+3   Oldest employee                                                          Optional<StaffMember>
+4   Youngest employee                                                        Optional<StaffMember>
+5   Most experienced employee                                                Optional<StaffMember>
+6   Highest-rated employee                                                   Optional<StaffMember>
+7   Earliest joining date                                                    Optional<StaffMember>
+8   Employee with most skills                                                Optional<StaffMember>
+9   Highest salary in IT                                                     Optional<StaffMember>
+10  Highest-paid employee per department                                     Map<String, Optional<StaffMember>>
+
+
+9. reduce() – Aggregation
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Total salary                                                             double
+2   Total salary of active employees                                         double
+3   Sum of employee ages                                                     int
+4   Total years of experience                                                int
+5   Maximum salary                                                           Optional<Double>
+6   Minimum salary                                                           Optional<Double>
+7   Total number of skills                                                   int
+8   Total IT department salary                                               double
+9   Sum of performance ratings                                               double
+10  Concatenate all employee names                                           String
+
+
+10. collect() – Collecting Results
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Collect employee names                                                   List<String>
+2   Collect IT employees                                                     List<StaffMember>
+3   Collect employee names into a set                                        Set<String>
+4   Collect all employee skills                                              List<String>
+5   Join employee names with commas                                         String
+6   Collect inactive employees                                               List<StaffMember>
+7   Collect high-salary employees into a set                                 Set<StaffMember>
+8   Collect sorted employee names                                            List<String>
+9   Collect unique skills                                                    Set<String>
+10  Map employee ID to employee name                                         Map<Integer, String>
+
+
+11. groupingBy() – Grouping Records
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Group employees by department                                            Map<String, List<StaffMember>>
+2   Group by country                                                         Map<String, List<StaffMember>>
+3   Group by city                                                            Map<String, List<StaffMember>>
+4   Group by gender                                                          Map<String, List<StaffMember>>
+5   Group by employment type                                                 Map<String, List<StaffMember>>
+6   Group by designation                                                     Map<String, List<StaffMember>>
+7   Group by department and gender                                           Map<String, Map<String, List<StaffMember>>>
+8   Group by country and department                                          Map<String, Map<String, List<StaffMember>>>
+9   Count employees per department                                           Map<String, Long>
+10  Average salary per department                                            Map<String, Double>
+11  Highest salary per department                                            Map<String, Optional<Double>>
+12  Total salary per department                                              Map<String, Double>
+13  Employee names per department                                            Map<String, List<String>>
+14  Group employees by joining year                                          Map<Integer, List<StaffMember>>
+15  Group by department and employment type                                  Map<String, Map<String, List<StaffMember>>>
+
+
+12. partitioningBy() – Dividing into Two Groups
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Partition active and inactive                                            Map<Boolean, List<StaffMember>>
+2   Partition by salary above 70,000                                         Map<Boolean, List<StaffMember>>
+3   Partition by age above 30                                                Map<Boolean, List<StaffMember>>
+4   Partition by experience above 5                                          Map<Boolean, List<StaffMember>>
+5   Partition by rating above 4.0                                            Map<Boolean, List<StaffMember>>
+6   Partition by Java skill                                                  Map<Boolean, List<StaffMember>>
+7   Partition by more than 3 skills                                          Map<Boolean, List<StaffMember>>
+8   Partition permanent/non-permanent                                        Map<Boolean, List<StaffMember>>
+9   Partition by joining before 2020                                         Map<Boolean, List<StaffMember>>
+10  Partition by salary and count each group                                 Map<Boolean, Long>
+
+
+13. anyMatch(), allMatch(), noneMatch()
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Any employee in IT?                                                      boolean
+2   Any employee earning above 150,000?                                      boolean
+3   All employees older than 18?                                             boolean
+4   All employees rated above 3.0?                                           boolean
+5   No employee with negative salary?                                        boolean
+6   No employee in Sales?                                                    boolean
+7   Any employee knows Python?                                               boolean
+8   All IT employees active?                                                 boolean
+9   Any employee with 15+ years' experience?                                 boolean
+10  All employees have at least one skill?                                   boolean
+
+
+14. findFirst() and findAny()
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Find first employee                                                      Optional<StaffMember>
+2   First IT employee                                                        Optional<StaffMember>
+3   First employee earning above 100,000                                     Optional<StaffMember>
+4   First active employee                                                    Optional<StaffMember>
+5   Any employee knowing Java                                                Optional<StaffMember>
+6   First employee from Ireland                                              Optional<StaffMember>
+7   First employee rated above 4.5                                           Optional<StaffMember>
+8   First employee after sorting by salary descending                        Optional<StaffMember>
+9   Any inactive employee                                                    Optional<StaffMember>
+10  First employee with 10+ years' experience                                Optional<StaffMember>
+
+
+15. peek() – Debugging Streams
+--------------------------------------------------------------------------------
+* Note: peek() is an intermediate operation, so it does not determine the final
+  return type. The terminal operation determines it.
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Print employees before filtering                                         List<StaffMember>
+2   Print employees after filtering active staff                             List<StaffMember>
+3   Print employee names after map                                           List<String>
+4   Print salaries before sorting                                            List<Double>
+5   Print employees after sorting                                            List<StaffMember>
+6   Print skills before distinct                                             List<String>
+7   Print employees before collecting                                        List<StaffMember>
+8   Trace filter, map and peek execution                                     List<String>
+
+
+16. toArray() – Converting Streams into Arrays
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Convert employee names into an array                                     String[]
+2   Convert salaries into an array                                           Double[]
+3   Convert IT employees into an array                                       StaffMember[]
+4   Convert unique skills into an array                                      String[]
+5   Convert active employee names into an array                              String[]
+6   Convert employee IDs into an array                                       Integer[]
+
+
+17. Advanced Collectors
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Count employees per department using counting()                          Map<String, Long>
+2   Average salary per department                                            Map<String, Double>
+3   Total salary per department                                              Map<String, Double>
+4   Salary statistics per department                                         Map<String, DoubleSummaryStatistics>
+5   Join employee names                                                      String
+6   Map departments to employee names                                        Map<String, List<String>>
+7   Group departments with only active employees using filtering()           Map<String, List<StaffMember>>
+8   Group departments with unique skills using flatMapping()                 Map<String, Set<String>>
+9   Collect employees into an unmodifiable list                              List<StaffMember>
+10  Create employee ID-to-name map                                           Map<Integer, String>
+11  Find highest-paid employee per department using maxBy()                  Map<String, Optional<StaffMember>>
+12  Find lowest-paid employee per department using minBy()                   Map<String, Optional<StaffMember>>
+13  Partition employees and count both groups                                Map<Boolean, Long>
+
+
+18. Mixed Interview Challenges
+--------------------------------------------------------------------------------
+#   Problem                                                                  Expected Return Type
+--------------------------------------------------------------------------------
+1   Find second-highest salary                                               Optional<Double>
+2   Find third-highest-paid employee                                         Optional<StaffMember>
+3   Find second-highest salary per department                                Map<String, Optional<Double>>
+4   Department with highest average salary                                   Optional<Map.Entry<String, Double>>
+5   Department with maximum employees                                        Optional<Map.Entry<String, Long>>
+6   Most common skill                                                        Optional<Map.Entry<String, Long>>
+7   Top three popular skills                                                 List<Map.Entry<String, Long>>
+8   Employees sharing the same salary                                        Map<Double, List<StaffMember>>
+9   Duplicate skills across employees                                        Set<String>
+10  Employees with exactly the same skills                                   Map<Set<String>, List<StaffMember>>
+11  Highest-paid employee per country                                        Map<String, Optional<StaffMember>>
+12  Average salary of active employees by department                         Map<String, Double>
+13  Department with highest total salary                                     Optional<Map.Entry<String, Double>>
+14  Top two performers per department                                        Map<String, List<StaffMember>>
+15  Employees knowing Java, Spring Boot and Kafka                            List<StaffMember>
+16  Country with highest average salary                                      Optional<Map.Entry<String, Double>>
+17  Most common designation per department                                   Map<String, Optional<Map.Entry<String, Long>>>
+18  Employees earning above their department average                         List<StaffMember>
+19  Department with the most unique skills                                   Optional<Map.Entry<String, Long>>
+20  Country -> department -> employee count                                  Map<String, Map<String, Long>>
+
+
+Important: Understand the return types
+A few distinctions are particularly important in interviews:
+Stream operation	Return type
+filter()	Stream<StaffMember>
+map()	Stream<String> (if mapping to String)
+flatMap()	Stream<String> (if flattening skills)
+sorted()	Stream<StaffMember>
+distinct()	Stream<String> (if applied to String stream)
+limit()	Stream<StaffMember>
+count()	long
+min() / max()	Optional<T>
+reduce()	Depends on accumulator and overload
+collect()	Depends on Collector
+findFirst() / findAny()	Optional<T>
+anyMatch() / allMatch() / noneMatch()	boolean
+toArray()	Object[] by default, or a typed array with generator
+
+One important interview concept: Intermediate operations return streams, while terminal operations produce the final result. For example:
+List<String> names = staffMembers.stream()
+        .filter(s -> s.isActive())
+        .map(StaffMember::getName)
+        .collect(Collectors.toList());
+
+
+The intermediate types are:
+1. stream() → Stream<StaffMember>
+2. filter() → Stream<StaffMember>
+3. map() → Stream<String>
+4. collect() → List<String>
+This distinction is essential when solving complex Stream API problems.

@@ -1,6 +1,5 @@
 package array;
 
-import java.util.HashSet;
 
 //55
 public class JumpGame {
